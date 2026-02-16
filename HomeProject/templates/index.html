@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>قائمة الطلاب</title>
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .student-card { border: none; border-radius: 15px; transition: transform 0.3s; }
+        .student-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .id-badge { background-color: #0d6efd; color: white; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h2 class="display-5 fw-bold text-primary">لوحة بيانات الطلاب</h2>
+        <p class="text-muted">عرض سجلات الطلاب المسجلة في MariaDB</p>
+    </div>
+
+    <div class="row g-4">
+        {% for s in students %}
+        <div class="col-md-4">
+            <div class="card student-card h-100 shadow-sm">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="id-badge">ID: {{ s.student_id }}</span>
+                        <img src="https://ui-avatars.com/api/?name={{ s.student_name }}&background=random" class="rounded-circle" width="45">
+                    </div>
+                    <h5 class="card-title mb-1">{{ s.student_name }}</h5>
+                    <p class="card-text text-muted small">طالب مسجل في نظام المدرسة</p>
+                    <hr class="opacity-10">
+                    <button class="btn btn-outline-primary btn-sm w-100">عرض الملف</button>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center">
+            <div class="alert alert-info">لا يوجد طلاب مسجلين حالياً. قم بإضافتهم من لوحة Admin!</div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>
